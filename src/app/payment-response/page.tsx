@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 
 type State = "verifying" | "success" | "failed";
 
@@ -66,27 +67,15 @@ export default function PaymentResponsePage() {
   return (
     <div className="min-h-screen bg-[#EEF2FB] flex flex-col items-center justify-center px-4 py-10">
       {/* Logo */}
-      <div className="flex items-center gap-2 mb-8">
-        <div className="w-9 h-9 bg-[#1a3faa] rounded-lg flex items-center justify-center">
-          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
-            <path
-              d="M8 22 L16 10 L20 16 L24 10"
-              stroke="#f47820"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M16 22 L24 22"
-              stroke="white"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
-        <span className="text-[22px] font-bold text-[#1a2e6e] tracking-tight">
-          K<span className="text-[#f47820]">₹</span>EDZ
-        </span>
+      <div className="mb-8">
+        <Image
+          src="/global/kredz-logo.png"
+          width={600}
+          height={420}
+          alt="Kredz"
+          priority
+          className="max-w-[160px] h-auto"
+        />
       </div>
 
       <div className="bg-white rounded-[20px] border border-gray-100 p-8 w-full max-w-md text-center">
