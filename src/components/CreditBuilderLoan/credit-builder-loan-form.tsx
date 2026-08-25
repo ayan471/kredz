@@ -469,14 +469,9 @@ const CreditBuilderLoanForm: React.FC = () => {
           formData.append(key, value);
         } else if (value !== null && value !== undefined) {
           if (
-            [
-              "loanAmountRequired",
-              "monthlyIncome",
-              "creditScore",
-              "currentActiveEmis",
-              "currentActiveOverdues",
-              "age",
-            ].includes(key)
+            ["loanAmountRequired", "monthlyIncome", "creditScore", "age"].includes(
+              key,
+            )
           ) {
             formData.append(
               key,

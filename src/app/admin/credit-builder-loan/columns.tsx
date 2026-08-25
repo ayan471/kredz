@@ -36,7 +36,7 @@ export type CreditBuilderLoanApplication = {
   id: string;
   userId: string;
   fullName: string;
-  email: string; // Email address field
+  email: string | null; // Email address field
   mobileNumber: string;
   loanAmountRequired: number;
   eligibleAmount: number | null;
