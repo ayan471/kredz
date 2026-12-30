@@ -40,9 +40,32 @@ export async function POST(req: NextRequest) {
     });
 
     if (!response.success) {
+      // The SDK reports failures in `error`; API bodies may use `message`.
+      const reason =
+        response.error || response.message || "No checkout URL returned";
+      // The SDK always parses responses as JSON, so an HTML page (e.g. a
+      // Cloudflare block) surfaces as a JSON syntax error.
+      const isNonJsonResponse = /not valid JSON|Unexpected token/i.test(
+        String(reason),
+      );
+
+      console.error("SabPaisa create payment rejected:", {
+        orderId,
+        environment: sabpaisa.getEnvironment(),
+        reason,
+        hint: isNonJsonResponse
+          ? "Gateway returned HTML instead of JSON - likely blocked by SabPaisa's Cloudflare firewall"
+          : undefined,
+      });
+
       return NextResponse.json(
-        { success: false, message: response.message },
-        { status: 400 },
+        {
+          success: false,
+          message: isNonJsonResponse
+            ? "The payment gateway is temporarily unavailable. You have not been charged. Please try again later."
+            : String(reason),
+        },
+        { status: 502 },
       );
     }
 
